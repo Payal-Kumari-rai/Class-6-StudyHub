@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>StudyHub — Focus Mode</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Class 6 StudyHub</h1>
+    <p>Distraction-free Youtube Channel playlist player</p>
+  </header>
+
+  <main>
+    <!-- Video Player -->
+    <div class="player-wrap">
+      <iframe
+        id="yt-player"
+        src=""
+        title="YouTube video player"
+        frameborder="0"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="now-playing">
+      <h2 id="current-title">Select a playlist below</h2>
+    </div>
+
+    <!-- Scrollable Chapter / Video Queue -->
+    <section class="queue-section">
+      <div class="queue-header">
+        <h3>Chapters in This Playlist</h3>
+        <span id="video-count" class="queue-meta"></span>
+      </div>
+      <div id="video-list" class="video-list"></div>
+    </section>
+
+    <!-- Playlist Switcher -->
+    <section class="playlist-section">
+      <h3>Your Courses</h3>
+      <div id="playlist-list" class="playlist-grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: #38bdf8;
+}
+
+header p {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* Responsive 16:9 YouTube Player */
+.player-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.player-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.now-playing {
+  margin: 14px 0 20px;
+}
+
+.now-playing h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Scrollable Chapter Queue */
+.queue-section {
+  margin-bottom: 24px;
+}
+
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.queue-header h3,
+.playlist-section h3 {
+  font-size: 1rem;
+  color: #cbd5e1;
+}
+
+.queue-meta {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.video-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1e293b;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.video-item:hover {
+  background: #243247;
+}
+
+.video-item.active {
+  border-color: #38bdf8;
+  background: #1d334a;
+}
+
+.video-item img {
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: #0f172a;
+}
+
+.video-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.video-index {
+  display: block;
+  font-size: 0.72rem;
+  color: #38bdf8;
+  margin-bottom: 2px;
+}
+
+.video-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Attractive "Watched" Tick Button */
+.video-done {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid #475569;
+  background: #0f172a;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.video-done:hover {
+  border-color: #22c55e;
+}
+
+.video-done:checked {
+  background: #22c55e;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.video-done:checked::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 5px;
+  width: 6px;
+  height: 12px;
+  border: solid #052e16;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(42deg);
+}
+
+.queue-empty {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.88rem;
+  color: #94a3b8;
+}
+
+/* Courses Grid */
+.playlist-section h3 {
+  margin-bottom: 10px;
+}
+
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.playlist-card {
+  background: #1e293b;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 14px;
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.playlist-card:hover,
+.playlist-card.active {
+  background: #334155;
+  border-color: #38bdf8;
+}
+
+.playlist-card .subject {
+  display: block;
+  font-size: 0.75rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.playlist-card .title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .video-item img {
+    width: 76px;
+  }
+
+  .video-done {
+    width: 28px;
+    height: 28px;
+  }
+}
